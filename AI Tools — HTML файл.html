@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="AI Tools — всички AI и онлайн инструменти на едно място: подредени по категории, с бързо търсене, любими и изненади.">
+<link rel="icon" href="data:,">
+<title>AI Tools — всички инструменти на едно място</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* Темата следва системната настройка при първо зареждане. */
+document.documentElement.dataset.theme =
+  window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+</script>
+<style>
+:root{
+  --bg:#f4f2fb; --bg2:#ece9f8; --card:rgba(255,255,255,.72); --card-solid:#ffffff;
+  --ink:#1b1830; --mute:#5d5878; --line:rgba(27,24,48,.10);
+  --violet:#7c3aed; --pink:#ec4899; --orange:#f97316;
+  --grad:linear-gradient(92deg,var(--violet),var(--pink) 52%,var(--orange));
+  --shadow:0 10px 30px rgba(80,50,160,.10);
+  --shadow-hover:0 18px 42px rgba(80,50,160,.20);
+  --pill:rgba(255,255,255,.78);
+  --input:#ffffff;
+}
+html[data-theme="dark"]{
+  --bg:#0d0b1a; --bg2:#141126; --card:rgba(32,28,58,.66); --card-solid:#1d1938;
+  --ink:#f2efff; --mute:#a49ec4; --line:rgba(242,239,255,.12);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --shadow-hover:0 18px 42px rgba(0,0,0,.55);
+  --pill:rgba(32,28,58,.82);
+  --input:#1a1633;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
+body{
+  margin:0; color:var(--ink);
+  font:16px/1.5 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(560px 380px at 8% -60px, rgba(124,58,237,.28), transparent 65%),
+    radial-gradient(620px 420px at 96% 40px, rgba(236,72,153,.24), transparent 65%),
+    radial-gradient(520px 520px at 55% 620px, rgba(249,115,22,.14), transparent 65%),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  background-attachment:fixed;
+  min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:52px 18px 26px;text-align:center}
+.theme-btn{
+  position:absolute;top:18px;right:18px;display:inline-flex;align-items:center;gap:8px;
+  min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+  background:var(--pill);backdrop-filter:blur(10px);font-weight:600;font-size:.9rem;
+  box-shadow:var(--shadow);transition:transform .15s ease,border-color .15s ease;
+}
+.theme-btn:hover{transform:translateY(-1px);border-color:var(--pink)}
+.theme-btn svg{width:17px;height:17px;flex:none}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--pill);backdrop-filter:blur(10px);
+  font-size:.86rem;font-weight:600;color:var(--mute);
+}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--grad);flex:none}
+h1{
+  font-family:Unbounded,Onest,sans-serif;font-weight:900;letter-spacing:-.01em;
+  font-size:clamp(2.6rem,10vw,5.2rem);line-height:1.04;margin:18px 0 14px;
+}
+h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{max-width:640px;margin:0 auto;color:var(--mute);font-size:clamp(1.02rem,2.6vw,1.22rem)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 6px}
+.stat{
+  min-width:118px;padding:12px 18px;border-radius:18px;border:1px solid var(--line);
+  background:var(--card);backdrop-filter:blur(12px);box-shadow:var(--shadow);
+}
+.stat b{display:block;font-family:Unbounded,sans-serif;font-size:1.45rem;line-height:1.15}
+.stat span{font-size:.82rem;color:var(--mute);font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:20px}
+.btn-random{
+  border:0;border-radius:999px;padding:13px 24px;min-height:48px;
+  background:var(--grad);color:#fff;font-weight:800;font-size:1rem;
+  box-shadow:0 12px 28px rgba(236,72,153,.35);transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn-random:hover{transform:translateY(-2px) rotate(-.5deg);box-shadow:0 16px 34px rgba(236,72,153,.45)}
+.btn-random:active{transform:translateY(0)}
+.hint{color:var(--mute);font-size:.9rem}
+kbd{
+  font-family:inherit;font-weight:700;font-size:.82em;padding:1px 7px;border-radius:6px;
+  border:1px solid var(--line);border-bottom-width:2px;background:var(--card-solid);
+}
+
+/* ---------- Sticky toolbar ---------- */
+.toolbar{
+  position:sticky;top:0;z-index:40;padding:12px 0 10px;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.search-row{display:flex;gap:10px;align-items:stretch}
+.search-box{position:relative;flex:1;min-width:0}
+.search-box svg{
+  position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  width:20px;height:20px;color:var(--mute);pointer-events:none;
+}
+#q{
+  width:100%;min-height:52px;padding:13px 44px 13px 46px;border-radius:16px;
+  border:2px solid transparent;background:var(--input);color:var(--ink);
+  font-size:1.02rem;box-shadow:var(--shadow);outline:none;transition:border-color .15s ease;
+}
+#q::placeholder{color:var(--mute)}
+#q:focus{border-color:var(--pink)}
+.clear-btn{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  width:36px;height:36px;border:0;border-radius:10px;background:transparent;
+  color:var(--mute);font-size:1.15rem;line-height:1;display:none;
+}
+.clear-btn.show{display:block}
+.clear-btn:hover{color:var(--ink);background:var(--line)}
+#sort{
+  min-height:52px;padding:0 12px;border-radius:16px;border:1px solid var(--line);
+  background:var(--input);font-weight:600;box-shadow:var(--shadow);max-width:190px;
+}
+.cat-toggle{
+  display:none;width:100%;min-height:44px;margin-top:10px;padding:10px 14px;
+  border:1px solid var(--line);border-radius:14px;background:var(--pill);
+  font-weight:700;align-items:center;justify-content:space-between;gap:8px;
+}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 13px;
+  border-radius:999px;border:1px solid var(--line);background:var(--pill);
+  font-weight:600;font-size:.92rem;transition:transform .12s ease,border-color .12s ease,background .12s ease;
+}
+.pill:hover{transform:translateY(-1px);border-color:var(--c,var(--pink))}
+.pill .cdot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--pink));flex:none}
+.pill .cnt{
+  font-size:.74rem;font-weight:800;padding:1px 7px;border-radius:999px;
+  background:var(--line);color:var(--mute);
+}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill[aria-pressed="true"] .cnt{background:rgba(127,127,160,.35);color:inherit}
+
+/* ---------- Results ---------- */
+main{padding:8px 0 30px}
+#info{color:var(--mute);font-weight:600;margin:18px 2px 4px;font-size:.95rem}
+.cat-head{display:flex;align-items:center;gap:10px;margin:34px 0 14px}
+.cat-head .cdot{width:13px;height:13px;border-radius:4px;background:var(--c);flex:none;transform:rotate(45deg)}
+.cat-head h2{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(1.05rem,3.4vw,1.35rem);margin:0}
+.cat-head .cnt{color:var(--mute);font-weight:700;font-size:.88rem}
+.cat-head::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{
+  list-style:none;margin:0;padding:0;display:grid;gap:14px;
+  grid-template-columns:repeat(auto-fill,minmax(262px,1fr));
+}
+.card{
+  position:relative;height:100%;display:flex;flex-direction:column;gap:8px;
+  padding:18px;border-radius:20px;border:1px solid var(--line);
+  background:var(--card);backdrop-filter:blur(12px);box-shadow:var(--shadow);
+  overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:4px;
+  background:linear-gradient(90deg,var(--c),transparent 85%);
+  opacity:.85;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--c)}
+.card-top{display:flex;align-items:center;gap:12px;min-width:0}
+.fav{
+  position:relative;width:44px;height:44px;flex:none;border-radius:13px;
+  display:grid;place-items:center;font-family:Unbounded,sans-serif;font-weight:700;
+  font-size:1.05rem;color:#fff;background:var(--c);overflow:hidden;
+}
+.fav img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8px;background:var(--card-solid)}
+.card h3{margin:0;font-size:1.06rem;line-height:1.25;min-width:0}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0}
+.card h3 a:hover{color:var(--c)}
+.card p{margin:0;color:var(--mute);font-size:.94rem;flex:1}
+.card-foot{display:flex;align-items:center;gap:8px;margin-top:4px}
+.domain{
+  font-size:.78rem;font-weight:700;color:var(--mute);padding:3px 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--pill);max-width:62%;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.spacer{flex:1}
+.icon-btn{
+  position:relative;z-index:2;width:38px;height:38px;flex:none;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:12px;background:var(--pill);color:var(--mute);
+  transition:transform .12s ease,color .12s ease,border-color .12s ease;
+}
+.icon-btn:hover{transform:translateY(-1px);color:var(--ink);border-color:var(--c)}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn.star[aria-pressed="true"]{color:#f59e0b;border-color:#f59e0b;background:rgba(245,158,11,.14)}
+.icon-btn.star[aria-pressed="true"] svg{fill:#f59e0b}
+.empty{
+  text-align:center;padding:64px 20px;margin-top:30px;border-radius:24px;
+  border:1.5px dashed var(--line);background:var(--card);backdrop-filter:blur(10px);
+}
+.empty .big{font-size:2.6rem;line-height:1}
+.empty h2{font-family:Unbounded,sans-serif;font-size:1.25rem;margin:16px 0 8px}
+.empty p{color:var(--mute);margin:0 auto 20px;max-width:420px}
+.btn-ghost{
+  min-height:46px;padding:11px 22px;border-radius:999px;border:0;
+  background:var(--grad);color:#fff;font-weight:800;
+}
+footer{padding:26px 0 44px;text-align:center;color:var(--mute);font-size:.92rem}
+footer b{color:var(--ink)}
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);z-index:80;max-width:min(92vw,480px);
+  padding:13px 20px;border-radius:16px;background:var(--ink);color:var(--bg);
+  font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,.3);opacity:0;pointer-events:none;
+  transition:transform .25s ease,opacity .25s ease;text-align:center;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media (max-width:680px){
+  .hero{padding-top:64px}
+  .theme-btn{top:12px;right:12px}
+  .stat{min-width:96px;padding:10px 12px}
+  .search-row{flex-direction:column}
+  #sort{max-width:none;width:100%;min-height:46px}
+  .cat-toggle{display:flex}
+  .pills{display:none}
+  .pills.open{display:flex}
+  .grid{grid-template-columns:1fr}
+  .card{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  .card:hover,.pill:hover,.btn-random:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="Смени темата"></button>
+  <span class="badge"><span class="dot"></span><span id="badgeText">Зареждане…</span></span>
+  <h1>AI <span class="grad">Tools</span></h1>
+  <p class="tagline">Всички AI и онлайн инструменти на едно място — подредени, с търсене и категории. Без ровене из сто таба.</p>
+  <div class="stats" aria-label="Статистика">
+    <div class="stat"><b id="statTools">–</b><span>инструмента</span></div>
+    <div class="stat"><b id="statCats">–</b><span>категории</span></div>
+    <div class="stat"><b id="statFavs">0</b><span>любими ⭐</span></div>
+  </div>
+  <div class="hero-actions">
+    <button class="btn-random" id="randomBtn" type="button">🎲 Изненадай ме</button>
+    <span class="hint">или натисни <kbd>/</kbd> и търси</span>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="search-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="q" type="search" placeholder="Какво ти трябва? напр. видео, PDF, код, музика…" aria-label="Търсене на инструменти" autocomplete="off">
+        <button class="clear-btn" id="clearBtn" type="button" aria-label="Изчисти търсенето">✕</button>
+      </div>
+      <select id="sort" aria-label="Подреждане">
+        <option value="cat">По категории</option>
+        <option value="az">А–Я</option>
+        <option value="fav">Първо любимите</option>
+      </select>
+    </div>
+    <button class="cat-toggle" id="catToggle" type="button" aria-expanded="false">
+      <span id="catToggleLabel">Категории</span><span aria-hidden="true">▾</span>
+    </button>
+    <nav class="pills" id="pills" aria-label="Категории"></nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <p id="info" aria-live="polite"></p>
+  <div id="out"></div>
+</main>
+
+<footer class="wrap">
+  <p><b>AI Tools</b> · <span id="footCount"></span> инструмента, които си струват да са под ръка.<br>
+  Натисни ⭐, за да си запазиш любимите за тази сесия.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   ДАННИ — всеки ред е:  Категория|Име|домейн|кратко описание
+   За да добавиш нов инструмент, просто допиши ред в същия формат.
+   ===================================================================== */
+const DATA = `
+AI асистенти|ChatGPT|chatgpt.com|Универсалният чат асистент на OpenAI — пише, коди, мисли с теб.
+AI асистенти|Claude|claude.ai|Силен в дълги текстове, код и внимателни отговори.
+AI асистенти|Gemini|gemini.google.com|Асистентът на Google, вързан с търсачката и услугите му.
+AI асистенти|Perplexity|perplexity.ai|Отговаря с източници — търсачка, която цитира.
+AI асистенти|Microsoft Copilot|copilot.microsoft.com|AI помощникът на Microsoft, вграден навсякъде.
+AI асистенти|Grok|grok.com|Моделът на xAI — бърз, дързък и с достъп до X.
+AI асистенти|DeepSeek|deepseek.com|Мощен open-source модел, особено добър в код и математика.
+AI асистенти|Poe|poe.com|Много модели на едно място, сменяш ги с един клик.
+AI асистенти|Hugging Face|huggingface.co|Домът на open-source моделите и демотата им.
+AI асистенти|NotebookLM|notebooklm.google.com|Качваш документи и питаш — отговаря само от тях.
+AI асистенти|Character.AI|character.ai|Разговори с измислени и известни персонажи.
+AI асистенти|Pi|pi.ai|Топъл личен асистент за разговори и размисли.
+AI асистенти|Mistral Le Chat|chat.mistral.ai|Европейският отговор на големите чат модели.
+AI асистенти|Meta AI|meta.ai|Асистентът на Meta с Llama модели.
+AI асистенти|OpenRouter|openrouter.ai|Един API ключ към стотици модели от всички.
+AI асистенти|Kimi|kimi.com|Чат асистент за много дълги текстове и документи.
+AI асистенти|Qwen Chat|chat.qwen.ai|Асистентът на Alibaba — силен и безплатен.
+AI асистенти|Z.ai|z.ai|Чат с GLM моделите на Zhipu.
+AI асистенти|T3 Chat|t3.chat|Бърз чат с много модели и чист интерфейс.
+AI асистенти|Arena|arena.ai|Сравняваш модели един срещу друг, гласуваш за по-добрия.
+AI асистенти|Ollama|ollama.com|Пускаш AI модели локално на твоя компютър.
+AI асистенти|LM Studio|lmstudio.ai|Локални модели с удобен графичен интерфейс.
+AI асистенти|Google AI Studio|aistudio.google.com|Изпробваш Gemini модели и си вземаш API ключ.
+AI асистенти|Replicate|replicate.com|Пускаш AI модели през API, плащаш на секунда.
+AI асистенти|Groq|groq.com|Мълниеносно изпълнение на отворени модели.
+Код и разработка|GitHub Copilot|github.com/features/copilot|Помощник за код директно в редактора.
+Код и разработка|Claude Code|claude.com/product/claude-code|Агент за програмиране в терминала.
+Код и разработка|Codex|openai.com/codex|Агентът за код на OpenAI.
+Код и разработка|Cline|cline.bot|Open-source агент за VS Code, който пише цял код.
+Код и разработка|Aider|aider.chat|AI програмиране направо в терминала.
+Код и разработка|Continue|continue.dev|Open-source AI асистент за твоя редактор.
+Код и разработка|Devin|devin.ai|Автономен AI разработчик за цели задачи.
+Код и разработка|Zed|zed.dev|Светкавично бърз редактор с вграден AI.
+Код и разработка|Google Colab|colab.research.google.com|Python notebooks онлайн, с безплатно GPU.
+Код и разработка|Replit|replit.com|Пишеш, пускаш и хостваш код от браузъра.
+Код и разработка|Bolt|bolt.new|Описваш приложение — получаваш работещ сайт.
+Код и разработка|Lovable|lovable.dev|Прави уеб приложения от текстови описания.
+Код и разработка|v0|v0.app|Генератор на интерфейси от Vercel.
+Код и разработка|Emergent|emergent.sh|Агенти, които сглобяват цели приложения.
+Код и разработка|Cursor|cursor.com|Редакторът, построен около AI от самото начало.
+Код и разработка|Windsurf|windsurf.com|AI редактор с агент, който разбира проекта ти.
+Код и разработка|GitHub|github.com|Домът на кода — хранилища, ревюта, автоматизации.
+Код и разработка|GitHub Codespaces|github.com/codespaces|Цяла среда за разработка в облака.
+Код и разработка|Stack Overflow|stackoverflow.com|Въпроси и отговори от програмисти за програмисти.
+Код и разработка|Regex101|regex101.com|Тестваш регулярни изрази с обяснения на живо.
+Код и разработка|VS Code|code.visualstudio.com|Най-популярният редактор, безплатен и с хиляди разширения.
+Код и разработка|CodePen|codepen.io|Площадка за HTML, CSS и JS експерименти.
+Код и разработка|StackBlitz|stackblitz.com|Цял Node проект директно в браузъра.
+Код и разработка|GitLab|gitlab.com|Git хостинг с CI/CD и всичко на едно място.
+Код и разработка|Vercel|vercel.com|Деплойваш сайт за секунди, без главоболия.
+Код и разработка|Netlify|netlify.com|Хостинг и деплой за модерни уеб проекти.
+Код и разработка|Supabase|supabase.com|База данни, auth и API — open-source Firebase.
+Код и разработка|Postman|postman.com|Тестваш и документираш API-та като професионалист.
+Код и разработка|MDN Web Docs|developer.mozilla.org|Библията на уеб разработката от Mozilla.
+Код и разработка|roadmap.sh|roadmap.sh|Пътни карти какво да учиш, стъпка по стъпка.
+Дизайн и изображения|Midjourney|midjourney.com|Художествени изображения с неповторим стил.
+Дизайн и изображения|Leonardo AI|leonardo.ai|Изображения и game assets с много контрол.
+Дизайн и изображения|Ideogram|ideogram.ai|Изображения с четлив текст вътре — най-добрият в това.
+Дизайн и изображения|Adobe Firefly|firefly.adobe.com|Генеративният AI на Adobe, безопасен за комерсиална употреба.
+Дизайн и изображения|Krea|krea.ai|Генериране на изображения в реално време, докато рисуваш.
+Дизайн и изображения|Recraft|recraft.ai|Вектори, икони и brand графики от текст.
+Дизайн и изображения|Black Forest Labs|bfl.ai|Създателите на моделите FLUX.
+Дизайн и изображения|Upscayl|upscayl.org|Увеличава снимки с AI, безплатно и локално.
+Дизайн и изображения|Vectorizer.AI|vectorizer.ai|Превръща растерна снимка в чист вектор.
+Дизайн и изображения|Photoroom|photoroom.com|Продуктови снимки като от студио, за секунди.
+Дизайн и изображения|Meshy|meshy.ai|3D модели от текстово описание.
+Дизайн и изображения|Tripo|tripo3d.ai|3D модели от една-единствена снимка.
+Дизайн и изображения|Canva|canva.com|Дизайн за всичко — постове, презентации, плакати.
+Дизайн и изображения|Figma|figma.com|Стандартът за UI дизайн и прототипи.
+Дизайн и изображения|Framer|framer.com|Дизайн и публикуване на сайтове без код.
+Дизайн и изображения|Penpot|penpot.app|Open-source алтернатива на Figma.
+Дизайн и изображения|Photopea|photopea.com|Photoshop в браузъра, безплатно и без инсталация.
+Дизайн и изображения|Remove.bg|remove.bg|Маха фона на снимка с един клик.
+Дизайн и изображения|Cleanup.pictures|cleanup.pictures|Изтрива нежелани обекти от снимки.
+Дизайн и изображения|Blender|blender.org|Безплатен 3D пакет на холивудско ниво.
+Дизайн и изображения|Coolors|coolors.co|Генератор на цветови палитри — натискаш спейс, получаваш магия.
+Дизайн и изображения|Google Fonts|fonts.google.com|Безплатни шрифтове за уеб, включително с кирилица.
+Дизайн и изображения|Lucide|lucide.dev|Чисти open-source икони за всеки проект.
+Дизайн и изображения|Spline|spline.design|3D дизайн в браузъра, готов за уеб.
+Дизайн и изображения|Clipdrop|clipdrop.co|AI инструменти за снимки — фон, светлина, upscale.
+Дизайн и изображения|Magnific|magnific.ai|Увеличава и „прерисува“ снимки с невероятни детайли.
+Дизайн и изображения|Adobe Express|adobe.com/express|Бърз дизайн на графики и видеа от Adobe.
+Дизайн и изображения|Pixlr|pixlr.com|Лек фоторедактор онлайн с AI функции.
+Видео и аудио|HeyGen|heygen.com|Видео с AI аватари, които говорят на 175 езика.
+Видео и аудио|Synthesia|synthesia.io|Обучителни видеа с аватари, без камера.
+Видео и аудио|Submagic|submagic.co|Автоматични субтитри в стила на вирусните клипове.
+Видео и аудио|Captions|captions.ai|AI монтаж на говорещо видео за социални мрежи.
+Видео и аудио|Murf|murf.ai|Озвучаване на текст с реалистични гласове.
+Видео и аудио|Speechify|speechify.com|Чете ти текст на глас — статии, PDF, всичко.
+Видео и аудио|Otter.ai|otter.ai|Транскрипция и бележки от срещи в реално време.
+Видео и аудио|Krisp|krisp.ai|Маха шума и ехото при разговори.
+Видео и аудио|Soundraw|soundraw.io|Музика за видеа, генерирана по твоя мярка.
+Видео и аудио|AIVA|aiva.ai|AI композитор за филмова и игрова музика.
+Видео и аудио|CapCut|capcut.com|Монтаж на видео, обичан от TikTok поколението.
+Видео и аудио|VEED|veed.io|Видео редактор онлайн със субтитри и AI.
+Видео и аудио|Descript|descript.com|Монтираш видео, като редактираш текста му.
+Видео и аудио|Runway|runwayml.com|Пионерът в AI видеото — Gen модели и още.
+Видео и аудио|Kling AI|klingai.com|Китайският гигант в генерирането на видео.
+Видео и аудио|Pika|pika.art|Забавни AI видеа и ефекти от текст и снимки.
+Видео и аудио|OpusClip|opus.pro|Нарязва дълги видеа на вирусни клипове.
+Видео и аудио|ElevenLabs|elevenlabs.io|Най-реалистичните AI гласове и клониране на глас.
+Видео и аудио|Suno|suno.com|Цели песни от едно описание — текст, вокал, всичко.
+Видео и аудио|Udio|udio.com|Музика с AI на студийно качество.
+Видео и аудио|Luma Dream Machine|lumalabs.ai|Кинематографично AI видео от текст и снимки.
+Видео и аудио|Sora|openai.com/sora|Видео моделът на OpenAI.
+Видео и аудио|InVideo|invideo.io|Прави готови видеа от текст и стокови кадри.
+Видео и аудио|Riverside|riverside.fm|Запис на подкасти и интервюта в студийно качество.
+Видео и аудио|OBS Studio|obsproject.com|Безплатният стандарт за стрийм и запис.
+Видео и аудио|DaVinci Resolve|blackmagicdesign.com/products/davinciresolve|Професионален монтаж и цветове, безплатна версия.
+Видео и аудио|Audacity|audacityteam.org|Класическият безплатен аудио редактор.
+Видео и аудио|TurboScribe|turboscribe.ai|Транскрибира аудио и видео бързо и точно.
+Работа и продуктивност|Fireflies|fireflies.ai|Бележки и задачи от срещи, автоматично.
+Работа и продуктивност|Gamma|gamma.app|Презентации и документи от текст за минути.
+Работа и продуктивност|Napkin AI|napkin.ai|Превръща текст в диаграми и схеми.
+Работа и продуктивност|Notion|notion.com|Бележки, проекти и wiki на едно място.
+Работа и продуктивност|Obsidian|obsidian.md|Локални бележки, свързани като втори мозък.
+Работа и продуктивност|Excalidraw|excalidraw.com|Рисуваш схеми на ръка, споделяш с линк.
+Работа и продуктивност|DeepL|deepl.com|Превод, който звучи като от човек.
+Работа и продуктивност|Todoist|todoist.com|Задачи и списъци, които не те оставят да забравиш.
+Работа и продуктивност|Trello|trello.com|Канбан дъски за проекти от всякакъв размер.
+Работа и продуктивност|ClickUp|clickup.com|Задачи, документи и цели в една платформа.
+Работа и продуктивност|Linear|linear.app|Бързо и красиво проследяване на задачи за екипи.
+Работа и продуктивност|Airtable|airtable.com|Таблица, база данни и приложение в едно.
+Работа и продуктивност|Miro|miro.com|Безкрайна бяла дъска за екипни идеи.
+Работа и продуктивност|Slack|slack.com|Екипна комуникация по канали.
+Работа и продуктивност|Zoom|zoom.us|Видео срещи, които просто работят.
+Работа и продуктивност|Calendly|calendly.com|Хората си запазват час при теб без имейл пинг-понг.
+Работа и продуктивност|Clockify|clockify.me|Безплатно отчитане на работно време.
+Работа и продуктивност|Grammarly|grammarly.com|Поправя граматика и стил на английски.
+Работа и продуктивност|LanguageTool|languagetool.org|Проверка на правопис на много езици, open-source.
+Работа и продуктивност|Beautiful.ai|beautiful.ai|Презентации, които се подреждат сами.
+Работа и продуктивност|Whimsical|whimsical.com|Диаграми, wireframes и mind maps набързо.
+Работа и продуктивност|diagrams.net|diagrams.net|Безплатни диаграми от всякакъв вид.
+Работа и продуктивност|Google Workspace|workspace.google.com|Gmail, Docs, Drive и Meet за екипи.
+Работа и продуктивност|Microsoft 365|microsoft365.com|Word, Excel и PowerPoint в облака.
+Документи и PDF|ChatPDF|chatpdf.com|Задаваш въпроси към PDF и получаваш отговори с цитати.
+Документи и PDF|iLovePDF|ilovepdf.com|Всичко за PDF — сливане, разделяне, компресия.
+Документи и PDF|Smallpdf|smallpdf.com|PDF инструменти с изчистен интерфейс.
+Документи и PDF|PDF24|pdf24.org|Безплатен швейцарски нож за PDF файлове.
+Документи и PDF|Sejda|sejda.com|Редактираш PDF директно в браузъра.
+Документи и PDF|Stirling PDF|stirlingpdf.io|Open-source PDF инструменти, може и локално.
+Документи и PDF|PDFgear|pdfgear.com|Безплатен PDF редактор с AI чат.
+Документи и PDF|Google Docs|docs.google.com|Документи онлайн с едновременно редактиране.
+Документи и PDF|Google Sheets|sheets.google.com|Електронни таблици в облака.
+Документи и PDF|Google Slides|slides.google.com|Презентации онлайн, споделят се с линк.
+Документи и PDF|ONLYOFFICE|onlyoffice.com|Офис пакет, съвместим с Microsoft форматите.
+Документи и PDF|LibreOffice|libreoffice.org|Безплатният офис пакет за всеки компютър.
+Документи и PDF|Dropbox|dropbox.com|Файлове в облака, споделени с когото трябва.
+Документи и PDF|Google Drive|drive.google.com|Твоят облак за файлове от Google.
+Документи и PDF|WeTransfer|wetransfer.com|Изпращаш големи файлове без регистрация.
+Документи и PDF|DocuSign|docusign.com|Електронни подписи с правна сила.
+Документи и PDF|PDF Candy|pdfcandy.com|Десетки PDF конвертори на едно място.
+Документи и PDF|AskYourPDF|askyourpdf.com|Разговаряш с документите си като с човек.
+Документи и PDF|Humata|humata.ai|AI, който чете дълги документи вместо теб.
+Учене и наука|Elicit|elicit.com|Преглед на научни статии с AI асистент.
+Учене и наука|Consensus|consensus.app|Отговори, подкрепени от научни изследвания.
+Учене и наука|SciSpace|scispace.com|Обяснява научни статии на разбираем език.
+Учене и наука|Khan Academy|khanacademy.org|Безплатни уроци по всичко, за всеки.
+Учене и наука|freeCodeCamp|freecodecamp.org|Учиш програмиране с практика и сертификати.
+Учене и наука|Desmos|desmos.com|Графичен калкулатор, който е удоволствие да ползваш.
+Учене и наука|arXiv|arxiv.org|Научни статии в отворен достъп, преди публикация.
+Учене и наука|Coursera|coursera.org|Курсове от топ университети по света.
+Учене и наука|Udemy|udemy.com|Хиляди практически курсове на ниски цени.
+Учене и наука|Duolingo|duolingo.com|Езици като игра — по пет минути на ден.
+Учене и наука|Quizlet|quizlet.com|Флашкарти и тестове за учене.
+Учене и наука|Wolfram Alpha|wolframalpha.com|Изчислителен двигател, който отговаря на всичко.
+Учене и наука|Symbolab|symbolab.com|Решава задачи по математика стъпка по стъпка.
+Учене и наука|Brilliant|brilliant.org|Математика и наука чрез интерактивни пъзели.
+Учене и наука|Semantic Scholar|semanticscholar.org|Научна търсачка с AI обобщения.
+Учене и наука|Google Scholar|scholar.google.com|Търсиш в академичната литература.
+Учене и наука|Zotero|zotero.org|Събираш и цитираш източници без болка.
+Учене и наука|Connected Papers|connectedpapers.com|Карта на свързани научни статии.
+Учене и наука|TED|ted.com|Лекции, които разширяват хоризонта.
+Учене и наука|Our World in Data|ourworldindata.org|Данни за света, представени честно и красиво.
+Учене и наука|Wikipedia|wikipedia.org|Свободната енциклопедия на човечеството.
+Учене и наука|MIT OpenCourseWare|ocw.mit.edu|Цели курсове от MIT, безплатно.
+Данни и анализ|Julius AI|julius.ai|Анализ на данни с въпроси на обикновен език.
+Данни и анализ|Kaggle|kaggle.com|Състезания, datasets и notebooks за data science.
+Данни и анализ|Datawrapper|datawrapper.de|Графики и карти за журналисти и анализатори.
+Данни и анализ|Flourish|flourish.studio|Интерактивни визуализации без код.
+Данни и анализ|Tableau|tableau.com|Бизнес анализи и дашборди на високо ниво.
+Данни и анализ|Power BI|powerbi.microsoft.com|Дашборди и отчети от Microsoft.
+Данни и анализ|Looker Studio|lookerstudio.google.com|Безплатни дашборди от Google.
+Данни и анализ|Metabase|metabase.com|Open-source анализи за целия екип.
+Данни и анализ|Observable|observablehq.com|Интерактивни notebooks за данни и визуализации.
+Данни и анализ|Deepnote|deepnote.com|Съвместни notebooks за data екипи.
+Данни и анализ|Hex|hex.tech|Notebooks, SQL и дашборди в едно.
+Данни и анализ|Akkio|akkio.com|AI прогнози от таблици, без код.
+Данни и анализ|KNIME|knime.com|Визуални workflow-и за анализ на данни.
+Данни и анализ|GeoGebra|geogebra.org|Математика и графики за ученици и учители.
+Данни и анализ|RawGraphs|rawgraphs.io|Необичайни графики от твоите данни.
+Данни и анализ|Piktochart|piktochart.com|Инфографики и отчети за минути.
+Данни и анализ|Visme|visme.co|Презентации, инфографики и дашборди.
+Данни и анализ|MonkeyLearn|monkeylearn.com|Анализ на текст и настроения с AI.
+Автоматизация|n8n|n8n.io|Автоматизации с AI агенти, може и на твой сървър.
+Автоматизация|Zapier|zapier.com|Свързва приложенията ти да работят сами.
+Автоматизация|Make|make.com|Визуални автоматизации с много контрол.
+Автоматизация|IFTTT|ifttt.com|„Ако това, тогава онова“ за всичко у дома и онлайн.
+Автоматизация|Pipedream|pipedream.com|Автоматизации с код за разработчици.
+Автоматизация|Activepieces|activepieces.com|Open-source алтернатива на Zapier.
+Автоматизация|Bardeen|bardeen.ai|Автоматизира досадните задачи в браузъра.
+Автоматизация|Apify|apify.com|Уеб скрейпинг и автоматизация в мащаб.
+Автоматизация|Relay|relay.app|Автоматизации с човек в цикъла, когато трябва.
+Автоматизация|Lindy|lindy.ai|AI служители за имейли, срещи и задачи.
+Автоматизация|Gumloop|gumloop.com|AI workflow-и с влачене и пускане.
+Автоматизация|Voiceflow|voiceflow.com|Правиш AI чат агенти без код.
+Автоматизация|Botpress|botpress.com|Платформа за чатботове с LLM.
+Автоматизация|ManyChat|manychat.com|Чат автоматизации за Instagram и Messenger.
+Автоматизация|Power Automate|powerautomate.microsoft.com|Автоматизации в екосистемата на Microsoft.
+Автоматизация|Flowise|flowiseai.com|Визуално сглобяване на LLM приложения.
+Автоматизация|Dify|dify.ai|Платформа за AI приложения и агенти.
+Автоматизация|LangChain|langchain.com|Рамката, с която се правят LLM приложения.
+Автоматизация|CrewAI|crewai.com|Екипи от AI агенти, които работят заедно.
+Сигурност и поверителност|VirusTotal|virustotal.com|Проверяваш файл или линк с десетки антивируси.
+Сигурност и поверителност|Have I Been Pwned|haveibeenpwned.com|Проверяваш дали имейлът ти е изтекъл някъде.
+Сигурност и поверителност|Bitwarden|bitwarden.com|Open-source мениджър на пароли.
+Сигурност и поверителност|1Password|1password.com|Пароли и тайни, подредени и защитени.
+Сигурност и поверителност|Proton Mail|proton.me/mail|Криптирана поща от Швейцария.
+Сигурност и поверителност|Proton VPN|protonvpn.com|VPN с безплатен план без ограничения.
+Сигурност и поверителност|Mullvad|mullvad.net|VPN, при който дори не ти искат имейл.
+Сигурност и поверителност|Signal|signal.org|Най-сигурните съобщения, с отворен код.
+Сигурност и поверителност|Brave|brave.com|Браузър, който блокира реклами и следене.
+Сигурност и поверителност|DuckDuckGo|duckduckgo.com|Търсачка, която не те следи.
+Сигурност и поверителност|KeePassXC|keepassxc.org|Локален мениджър на пароли, изцяло твой.
+Сигурност и поверителност|Yubico|yubico.com|Хардуерни ключове за вход без парола.
+Сигурност и поверителност|EFF|eff.org|Фондацията, която защитава дигиталните ти права.
+Сигурност и поверителност|Privacy Guides|privacyguides.org|Проверени препоръки за поверителност.
+Сигурност и поверителност|Security Headers|securityheaders.com|Проверяваш сигурността на всеки сайт.
+Сигурност и поверителност|urlscan.io|urlscan.io|Сканираш съмнителни линкове безопасно.
+Сигурност и поверителност|Shodan|shodan.io|Търсачка за устройства, свързани в интернет.
+Сигурност и поверителност|JustDeleteMe|justdeleteme.xyz|Как да изтриеш акаунтите си отвсякъде.
+Сигурност и поверителност|SimpleLogin|simplelogin.io|Имейл алиаси срещу спам и следене.
+Сигурност и поверителност|Firefox Monitor|monitor.mozilla.org|Следи за изтичане на данните ти.
+Файлове и конвертиране|TinyWow|tinywow.com|Стотици малки инструменти за файлове, безплатно.
+Файлове и конвертиране|CloudConvert|cloudconvert.com|Конвертира почти всеки формат в почти всеки.
+Файлове и конвертиране|Convertio|convertio.co|Онлайн конвертор за файлове от всякакъв вид.
+Файлове и конвертиране|Zamzar|zamzar.com|Конвертиране на документи, снимки и видео.
+Файлове и конвертиране|FreeConvert|freeconvert.com|Бърз конвертор с много формати.
+Файлове и конвертиране|TinyPNG|tinypng.com|Свива снимки без видима загуба на качество.
+Файлове и конвертиране|Squoosh|squoosh.app|Компресия на снимки от Google, направо в браузъра.
+Файлове и конвертиране|iLoveIMG|iloveimg.com|Редактираш и конвертираш снимки накуп.
+Файлове и конвертиране|HandBrake|handbrake.fr|Безплатен видео конвертор с много опции.
+Файлове и конвертиране|VLC|videolan.org|Плеърът, който пуска всичко.
+Файлове и конвертиране|7-Zip|7-zip.org|Архиваторът, който отваря всичко.
+Файлове и конвертиране|Internet Archive|archive.org|Архивът на интернета — книги, филми, сайтове.
+Файлове и конвертиране|Wormhole|wormhole.app|Изпращаш файлове с криптиране от край до край.
+Файлове и конвертиране|SwissTransfer|swisstransfer.com|Големи файлове, безплатно и без регистрация.
+Файлове и конвертиране|MEGA|mega.io|Облак с криптиране и щедър безплатен план.
+Файлове и конвертиране|pCloud|pcloud.com|Облачно съхранение с доживотни планове.
+Файлове и конвертиране|OCR.space|ocr.space|Разпознава текст от снимки и PDF.
+Файлове и конвертиране|Google Lens|lens.google|Търсиш с камерата си — текст, продукти, растения.
+Безплатни ресурси|Unsplash|unsplash.com|Безплатни снимки на професионално ниво.
+Безплатни ресурси|Pexels|pexels.com|Снимки и видеа за свободна употреба.
+Безплатни ресурси|Pixabay|pixabay.com|Огромна библиотека от безплатни медии.
+Безплатни ресурси|Openverse|openverse.org|Търсачка за свободно лицензирано съдържание.
+Безплатни ресурси|Wikimedia Commons|commons.wikimedia.org|Медиите зад Wikipedia, свободни за всички.
+Безплатни ресурси|Project Gutenberg|gutenberg.org|Класически книги без авторски права.
+Безплатни ресурси|Open Library|openlibrary.org|Каталог и заемане на книги онлайн.
+Безплатни ресурси|Freesound|freesound.org|Звуци и ефекти от общността.
+Безплатни ресурси|Mixkit|mixkit.co|Безплатни видеа, музика и шаблони.
+Безплатни ресурси|Coverr|coverr.co|Красиви видео фонове за сайтове.
+Безплатни ресурси|Icons8|icons8.com|Икони, илюстрации и снимки в един стил.
+Безплатни ресурси|SVG Repo|svgrepo.com|Стотици хиляди безплатни SVG икони.
+Безплатни ресурси|unDraw|undraw.co|Илюстрации с отворен лиценз, в твоя цвят.
+Безплатни ресурси|Storyset|storyset.com|Анимирани илюстрации за сайтове и презентации.
+Безплатни ресурси|Freepik|freepik.com|Графики, вектори и снимки за всеки проект.
+Безплатни ресурси|Product Hunt|producthunt.com|Новите продукти на деня, гласувани от общността.
+Безплатни ресурси|AlternativeTo|alternativeto.net|Намираш алтернатива на всяка програма.
+Безплатни ресурси|Futurepedia|futurepedia.io|Каталог на AI инструменти по категории.
+Безплатни ресурси|There's An AI For That|theresanaiforthat.com|За всяка задача има AI — тук го намираш.
+Маркетинг и социални|Buffer|buffer.com|Планираш постове за всички мрежи наведнъж.
+Маркетинг и социални|Later|later.com|Визуален календар за социални мрежи.
+Маркетинг и социални|Metricool|metricool.com|Планиране и анализи за социални профили.
+Маркетинг и социални|Mailchimp|mailchimp.com|Имейл кампании за малък и голям бизнес.
+Маркетинг и социални|Beehiiv|beehiiv.com|Платформа за бюлетини, която расте с теб.
+Маркетинг и социални|Substack|substack.com|Публикуваш и печелиш от абонати.
+Маркетинг и социални|WordPress|wordpress.org|Системата зад огромна част от уеб.
+Маркетинг и социални|Webflow|webflow.com|Професионални сайтове без писане на код.
+Маркетинг и социални|Wix|wix.com|Сайт за минути с влачене и пускане.
+Маркетинг и социални|Shopify|shopify.com|Онлайн магазин, готов за продажби.
+Маркетинг и социални|Stripe|stripe.com|Плащания онлайн, направени както трябва.
+Маркетинг и социални|Google Analytics|analytics.google.com|Кой идва на сайта ти и какво прави там.
+Маркетинг и социални|Plausible|plausible.io|Лека аналитика, която уважава посетителите.
+Маркетинг и социални|Hotjar|hotjar.com|Топлинни карти и записи на посетители.
+Маркетинг и социални|Ahrefs|ahrefs.com|SEO анализи и проучване на конкуренти.
+Маркетинг и социални|Semrush|semrush.com|Маркетинг платформа за видимост онлайн.
+Маркетинг и социални|AnswerThePublic|answerthepublic.com|Какво питат хората по твоята тема.
+Маркетинг и социални|Similarweb|similarweb.com|Трафик и анализи за всеки сайт.
+Маркетинг и социални|BuzzSumo|buzzsumo.com|Какво съдържание се споделя най-много.
+Маркетинг и социални|Typeform|typeform.com|Форми, които хората попълват с удоволствие.
+Маркетинг и социални|Tally|tally.so|Безплатни форми с чист интерфейс.
+Маркетинг и социални|Linktree|linktr.ee|Всичките ти линкове на една страница.
+Маркетинг и социални|Restream|restream.io|Стриймваш навсякъде едновременно.
+Забавление и експерименти|Neal.fun|neal.fun|Малки гениални игри и експерименти.
+Забавление и експерименти|Quick, Draw!|quickdraw.withgoogle.com|Рисуваш, а AI се опитва да познае.
+Забавление и експерименти|AutoDraw|autodraw.com|Грубите ти скици стават красиви рисунки.
+Забавление и експерименти|Teachable Machine|teachablemachine.withgoogle.com|Обучаваш AI модел без код, за минути.
+Забавление и експерименти|This Person Does Not Exist|thispersondoesnotexist.com|Лица на хора, които никога не са съществували.
+Забавление и експерименти|Radio Garden|radio.garden|Слушаш радио от всяка точка на земното кълбо.
+Забавление и експерименти|WindowSwap|window-swap.com|Гледаш през прозореца на непознат някъде по света.
+Забавление и експерименти|The Useless Web|theuselessweb.com|Случаен безполезен, но прекрасен сайт.
+Забавление и експерименти|Patatap|patatap.com|Клавиатурата ти става музикален инструмент.
+Забавление и експерименти|Incredibox|incredibox.com|Сглобяваш бийтбокс банда с влачене.
+Забавление и експерименти|GeoGuessr|geoguessr.com|Познаваш къде си по Google Street View.
+Забавление и експерименти|Chess.com|chess.com|Шах срещу хора и компютри от цял свят.
+Забавление и експерименти|Lichess|lichess.org|Безплатен шах с отворен код, без реклами.
+Забавление и експерименти|Monkeytype|monkeytype.com|Тест и тренировка за бързо писане.
+Забавление и експерименти|Flightradar24|flightradar24.com|Всички самолети в небето, на живо.
+Забавление и експерименти|Windy|windy.com|Вятър, дъжд и бури на красива карта.
+Забавление и експерименти|Zoom Earth|zoom.earth|Земята от сателит, почти в реално време.
+Забавление и експерименти|Stellarium|stellarium-web.org|Звездното небе над теб, в браузъра.
+Забавление и експерименти|Infinite Craft|infinite-craft.com|Комбинираш елементи и откриваш всичко.
+Забавление и експерименти|Human Benchmark|humanbenchmark.com|Измери реакция, памет и бързина.
+Забавление и експерименти|Little Alchemy 2|littlealchemy2.com|Смесваш елементи и създаваш свят.
+`;
+
+const CAT_COLORS = {
+  'AI асистенти':'#7c3aed',
+  'Код и разработка':'#2563eb',
+  'Дизайн и изображения':'#ec4899',
+  'Видео и аудио':'#e11d48',
+  'Работа и продуктивност':'#0891b2',
+  'Документи и PDF':'#dc2626',
+  'Учене и наука':'#059669',
+  'Данни и анализ':'#d97706',
+  'Автоматизация':'#9333ea',
+  'Сигурност и поверителност':'#0f766e',
+  'Файлове и конвертиране':'#ea580c',
+  'Безплатни ресурси':'#16a34a',
+  'Маркетинг и социални':'#db2777',
+  'Забавление и експерименти':'#f59e0b'
+};
+
+const tools = DATA.trim().split('\n').map(function(line){
+  const p = line.split('|');
+  return { cat:p[0].trim(), name:p[1].trim(), domain:p[2].trim(), desc:p[3].trim() };
+});
+const categories = [];
+tools.forEach(function(t){ if (categories.indexOf(t.cat) === -1) categories.push(t.cat); });
+
+/* Любими и последно отворени — за текущата сесия. */
+const favorites = new Set();
+let recent = [];
+let activeFilter = 'Всички';
+
+const $ = function(id){ return document.getElementById(id); };
+const qEl = $('q'), outEl = $('out'), infoEl = $('info'), pillsEl = $('pills'), sortEl = $('sort');
+
+function norm(s){
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+function urlOf(t){ return 'https://' + t.domain; }
+function hostOf(t){ return t.domain.split('/')[0]; }
+function colorOf(cat){ return CAT_COLORS[cat] || '#7c3aed'; }
+
+let toastTimer = null;
+function toast(msg){
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2600);
+}
+
+function markRecent(t){
+  recent = [t.name].concat(recent.filter(function(n){ return n !== t.name; })).slice(0, 24);
+  updatePillCounts();
+}
+
+/* ---------- Тема ---------- */
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
+function renderThemeBtn(){
+  const dark = document.documentElement.dataset.theme === 'dark';
+  $('themeBtn').innerHTML = (dark ? SUN : MOON) + '<span>' + (dark ? 'Светла' : 'Тъмна') + '</span>';
+  $('themeBtn').setAttribute('aria-label', dark ? 'Превключи към светла тема' : 'Превключи към тъмна тема');
+}
+$('themeBtn').addEventListener('click', function(){
+  document.documentElement.dataset.theme =
+    document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  renderThemeBtn();
+});
+renderThemeBtn();
+
+/* ---------- Карти ---------- */
+const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.8Z"/></svg>';
+const COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+
+function makeCard(t){
+  const li = document.createElement('li');
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.style.setProperty('--c', colorOf(t.cat));
+
+  const top = document.createElement('div');
+  top.className = 'card-top';
+
+  const fav = document.createElement('div');
+  fav.className = 'fav';
+  fav.setAttribute('aria-hidden', 'true');
+  fav.textContent = t.name.replace(/[^A-Za-zА-Яа-я0-9]/g,'').charAt(0).toUpperCase() || '?';
+  const img = document.createElement('img');
+  img.alt = '';
+  img.loading = 'lazy';
+  img.src = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(hostOf(t)) + '&sz=64';
+  img.addEventListener('error', function(){ img.remove(); });
+  fav.appendChild(img);
+
+  const h3 = document.createElement('h3');
+  const a = document.createElement('a');
+  a.href = urlOf(t);
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.textContent = t.name;
+  a.setAttribute('aria-label', t.name + ' — отвори в нов таб');
+  a.addEventListener('click', function(){ markRecent(t); });
+  h3.appendChild(a);
+
+  top.appendChild(fav);
+  top.appendChild(h3);
+
+  const p = document.createElement('p');
+  p.textContent = t.desc;
+
+  const foot = document.createElement('div');
+  foot.className = 'card-foot';
+  const dom = document.createElement('span');
+  dom.className = 'domain';
+  dom.textContent = hostOf(t);
+  dom.title = hostOf(t);
+  const spacer = document.createElement('span');
+  spacer.className = 'spacer';
+
+  const copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.className = 'icon-btn';
+  copyBtn.innerHTML = COPY;
+  copyBtn.setAttribute('aria-label', 'Копирай връзката към ' + t.name);
+  copyBtn.title = 'Копирай връзката';
+  copyBtn.addEventListener('click', function(){ copyLink(t); });
+
+  const starBtn = document.createElement('button');
+  starBtn.type = 'button';
+  starBtn.className = 'icon-btn star';
+  starBtn.innerHTML = STAR;
+  const isFav = favorites.has(t.name);
+  starBtn.setAttribute('aria-pressed', String(isFav));
+  starBtn.setAttribute('aria-label', (isFav ? 'Премахни от любими: ' : 'Добави в любими: ') + t.name);
+  starBtn.title = isFav ? 'Премахни от любими' : 'Добави в любими';
+  starBtn.addEventListener('click', function(){
+    if (favorites.has(t.name)) {
+      favorites.delete(t.name);
+      toast('Премахнато от любими: ' + t.name);
+    } else {
+      favorites.add(t.name);
+      toast('⭐ Добавено в любими: ' + t.name);
+    }
+    $('statFavs').textContent = favorites.size;
+    updatePillCounts();
+    draw();
+  });
+
+  foot.appendChild(dom);
+  foot.appendChild(spacer);
+  foot.appendChild(copyBtn);
+  foot.appendChild(starBtn);
+
+  card.appendChild(top);
+  card.appendChild(p);
+  card.appendChild(foot);
+  li.appendChild(card);
+  return li;
+}
+
+function copyLink(t){
+  const url = urlOf(t);
+  function done(){ toast('🔗 Връзката към ' + t.name + ' е копирана'); }
+  function fallback(){
+    const ta = document.createElement('textarea');
+    ta.value = url;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); }
+    catch (e) { toast(url); }
+    ta.remove();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done, fallback);
+  } else {
+    fallback();
+  }
+}
+
+/* ---------- Филтриране и рисуване ---------- */
+function filtered(){
+  const q = norm(qEl.value.trim());
+  let list = tools.slice();
+  if (activeFilter === '⭐ Любими') {
+    list = list.filter(function(t){ return favorites.has(t.name); });
+  } else if (activeFilter === '🕘 Последни') {
+    list = recent.map(function(n){
+      return tools.filter(function(t){ return t.name === n; })[0];
+    }).filter(Boolean);
+  } else if (activeFilter !== 'Всички') {
+    list = list.filter(function(t){ return t.cat === activeFilter; });
+  }
+  if (q) {
+    list = list.filter(function(t){
+      return norm(t.name + ' ' + t.desc + ' ' + t.domain + ' ' + t.cat).indexOf(q) !== -1;
+    });
+  }
+  return list;
+}
+
+function sectionHead(title, count, color){
+  const head = document.createElement('div');
+  head.className = 'cat-head';
+  head.style.setProperty('--c', color);
+  const dot = document.createElement('span');
+  dot.className = 'cdot';
+  dot.setAttribute('aria-hidden', 'true');
+  const h2 = document.createElement('h2');
+  h2.textContent = title;
+  const cnt = document.createElement('span');
+  cnt.className = 'cnt';
+  cnt.textContent = count;
+  head.appendChild(dot);
+  head.appendChild(h2);
+  head.appendChild(cnt);
+  return head;
+}
+
+function gridOf(list){
+  const ul = document.createElement('ul');
+  ul.className = 'grid';
+  list.forEach(function(t){ ul.appendChild(makeCard(t)); });
+  return ul;
+}
+
+function draw(){
+  const list = filtered();
+  const mode = sortEl.value;
+  outEl.replaceChildren();
+
+  infoEl.textContent = 'Показвам ' + list.length + ' от ' + tools.length + ' инструмента' +
+    (activeFilter !== 'Всички' ? ' · ' + activeFilter : '') +
+    (qEl.value.trim() ? ' · „' + qEl.value.trim() + '“' : '');
+
+  if (!list.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    const big = document.createElement('div');
+    big.className = 'big';
+    big.textContent = activeFilter === '⭐ Любими' ? '⭐' :
+      activeFilter === '🕘 Последни' ? '🕘' : '🔍';
+    const h2 = document.createElement('h2');
+    const p = document.createElement('p');
+    if (activeFilter === '⭐ Любими' && !qEl.value.trim()) {
+      h2.textContent = 'Още нямаш любими';
+      p.textContent = 'Натисни звездата на някой инструмент и той ще се появи тук.';
+    } else if (activeFilter === '🕘 Последни' && !qEl.value.trim()) {
+      h2.textContent = 'Още нищо отворено';
+      p.textContent = 'Инструментите, които отвориш, ще се подредят тук за бърз достъп.';
+    } else {
+      h2.textContent = 'Нищо не намерих';
+      p.textContent = 'Опитай с друга дума — например „видео“, „PDF“, „музика“ или „код“.';
+    }
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-ghost';
+    btn.textContent = 'Покажи всичко';
+    btn.addEventListener('click', resetAll);
+    empty.appendChild(big);
+    empty.appendChild(h2);
+    empty.appendChild(p);
+    empty.appendChild(btn);
+    outEl.appendChild(empty);
+    return;
+  }
+
+  if (mode === 'az' || activeFilter === '🕘 Последни') {
+    const sorted = activeFilter === '🕘 Последни' ? list :
+      list.slice().sort(function(a,b){ return a.name.localeCompare(b.name, 'bg'); });
+    outEl.appendChild(sectionHead(
+      activeFilter === '🕘 Последни' ? 'Последно отворени' : 'Всички, по азбучен ред',
+      sorted.length, '#ec4899'));
+    outEl.appendChild(gridOf(sorted));
+    return;
+  }
+
+  if (mode === 'fav') {
+    const sorted = list.slice().sort(function(a,b){
+      const fa = favorites.has(a.name) ? 0 : 1;
+      const fb = favorites.has(b.name) ? 0 : 1;
+      return fa - fb || a.name.localeCompare(b.name, 'bg');
+    });
+    outEl.appendChild(sectionHead('Първо любимите', sorted.length, '#f59e0b'));
+    outEl.appendChild(gridOf(sorted));
+    return;
+  }
+
+  categories.forEach(function(cat){
+    const inCat = list.filter(function(t){ return t.cat === cat; });
+    if (!inCat.length) return;
+    outEl.appendChild(sectionHead(cat, inCat.length, colorOf(cat)));
+    outEl.appendChild(gridOf(inCat));
+  });
+}
+
+function resetAll(){
+  qEl.value = '';
+  $('clearBtn').classList.remove('show');
+  setFilter('Всички');
+}
+
+/* ---------- Пилюли с категории ---------- */
+const pillDefs = ['Всички', '⭐ Любими', '🕘 Последни'].concat(categories);
+const pillBtns = {};
+function countFor(f){
+  if (f === 'Всички') return tools.length;
+  if (f === '⭐ Любими') return favorites.size;
+  if (f === '🕘 Последни') return recent.length;
+  return tools.filter(function(t){ return t.cat === f; }).length;
+}
+function updatePillCounts(){
+  pillDefs.forEach(function(f){
+    if (pillBtns[f]) pillBtns[f].querySelector('.cnt').textContent = countFor(f);
+  });
+}
+function setFilter(f){
+  activeFilter = f;
+  pillDefs.forEach(function(k){
+    pillBtns[k].setAttribute('aria-pressed', String(k === f));
+  });
+  $('catToggleLabel').textContent = 'Категория: ' + f;
+  pillsEl.classList.remove('open');
+  $('catToggle').setAttribute('aria-expanded', 'false');
+  draw();
+}
+pillDefs.forEach(function(f){
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'pill';
+  b.style.setProperty('--c', colorOf(f));
+  b.setAttribute('aria-pressed', String(f === activeFilter));
+  if (categories.indexOf(f) !== -1) {
+    const dot = document.createElement('span');
+    dot.className = 'cdot';
+    dot.setAttribute('aria-hidden', 'true');
+    b.appendChild(dot);
+  }
+  b.appendChild(document.createTextNode(f));
+  const cnt = document.createElement('span');
+  cnt.className = 'cnt';
+  cnt.textContent = countFor(f);
+  b.appendChild(cnt);
+  b.addEventListener('click', function(){ setFilter(f); });
+  pillBtns[f] = b;
+  pillsEl.appendChild(b);
+});
+$('catToggle').addEventListener('click', function(){
+  const open = pillsEl.classList.toggle('open');
+  $('catToggle').setAttribute('aria-expanded', String(open));
+});
+
+/* ---------- Търсене и клавиши ---------- */
+qEl.addEventListener('input', function(){
+  $('clearBtn').classList.toggle('show', !!qEl.value);
+  draw();
+});
+$('clearBtn').addEventListener('click', function(){
+  qEl.value = '';
+  $('clearBtn').classList.remove('show');
+  qEl.focus();
+  draw();
+});
+sortEl.addEventListener('change', draw);
+document.addEventListener('keydown', function(e){
+  const tag = (e.target && e.target.tagName) || '';
+  if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+    e.preventDefault();
+    qEl.focus();
+    qEl.select();
+  } else if (e.key === 'Escape') {
+    if (qEl.value) {
+      qEl.value = '';
+      $('clearBtn').classList.remove('show');
+      draw();
+    }
+    if (document.activeElement === qEl) qEl.blur();
+  }
+});
+
+/* ---------- Изненада ---------- */
+$('randomBtn').addEventListener('click', function(){
+  const t = tools[Math.floor(Math.random() * tools.length)];
+  markRecent(t);
+  toast('🎲 ' + t.name + ' — ' + t.desc);
+  window.open(urlOf(t), '_blank', 'noopener');
+});
+
+/* ---------- Старт ---------- */
+$('statTools').textContent = tools.length;
+$('statCats').textContent = categories.length;
+$('badgeText').textContent = tools.length + ' инструмента · ' + categories.length + ' категории';
+$('footCount').textContent = tools.length;
+draw();
+</script>
+</body>
+</html>
